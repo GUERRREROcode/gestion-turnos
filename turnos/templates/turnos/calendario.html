@@ -1,0 +1,32 @@
+{% extends "turnos/base.html" %}
+{% block title %}Calendario{% endblock %}
+{% block content %}
+<div class="row">
+  {% include "turnos/sidebar.html" %}
+  <div class="col-12 col-md-8 col-lg-9">
+    <div class="card rounded-4 shadow-sm p-4">
+      <h4>Calendario</h4>
+      <div id="calendar"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const calendarEl = document.getElementById('calendar');
+
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: 'dayGridMonth,timeGridWeek,timeGridDay'
+        },
+        locale: 'es',
+        events: '/turnos/api/events/' // endpoint que devolverá JSON con eventos (ver abajo)
+    });
+
+    calendar.render();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "turnos/base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<h2>Bienvenido al sistema de gestión de turnos</h2>
+
+<nav>
+    <a href="{% url 'aulas_disponibles' %}">Aulas disponibles</a>
+    <a href="{% url 'reservar' %}">Reservar</a>
+    <a href="{% url 'mis_reservas' %}">Mis reservas</a>
+    <a href="{% url 'logout' %}">Cerrar sesión</a>
+</nav>
+
+<div class="row">
+  {% include "turnos/sidebar.html" %}
+  <div class="col-12 col-md-8 col-lg-9">
+    <div class="card rounded-4 shadow-sm p-4">
+      <h3>Bienvenido al Sistema de Turnos</h3>
+      <p class="text-muted">Seleccione una opción en la columna izquierda o revise el calendario.</p>
+
+      <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+          <div class="card p-3 bg-info-subtle">
+            <h5>Mensajes</h5>
+            <p class="small text-muted">Mensajes y avisos de disponibilidad.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card p-3 bg-danger-subtle">
+            <h5>Turnos Cancelados</h5>
+            <p class="small text-muted">Historial y notificaciones.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="card p-3 bg-success-subtle">
+            <h5>Disponibilidad</h5>
+            <p class="small text-muted">Ver aulas y horarios libres.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

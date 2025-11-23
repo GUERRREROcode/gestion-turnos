@@ -1,0 +1,18 @@
+{% extends "turnos/base.html" %}
+{% block title %}Cancelar reserva{% endblock %}
+{% block content %}
+<div class="row">
+  {% include "turnos/sidebar.html" %}
+  <div class="col-12 col-md-8 col-lg-9">
+    <div class="card rounded-4 shadow-sm p-4">
+      <h4>Confirmar cancelación</h4>
+      <p>¿Deseas cancelar la reserva de <strong>{{ reserva.aula.nombre }}</strong> el <strong>{{ reserva.fecha }}</strong> ({{ reserva.hora_inicio }} - {{ reserva.hora_fin }})?</p>
+      <form method="post">
+        {% csrf_token %}
+        <button class="btn btn-danger rounded-pill" type="submit">Sí, cancelar</button>
+        <a class="btn btn-secondary rounded-pill" href="{% url 'mis_reservas' %}">No, volver</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+body { background-color: #f2f8fb; font-family: "Helvetica Neue", Arial, sans-serif; }
+.card { border-radius: 12px; }
+.btn { border-radius: 30px; }
+.bg-info-subtle { background-color: #e6f6ff; }
+.bg-danger-subtle { background-color: #ffeef0; }
+.bg-success-subtle { background-color: #e9fbe9; }
+#calendar { max-width: 100%; margin-top: 10px; }

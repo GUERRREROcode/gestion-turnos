@@ -1,0 +1,39 @@
+{% extends 'turnos/base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Mis Reservas</h2>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Aula</th>
+            <th>Fecha</th>
+            <th>Hora inicio</th>
+            <th>Hora fin</th>
+            <th>Estado</th>
+            <th>Cancelar</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for r in reservas %}
+        <tr>
+            <td>{{ r.aula.nombre }}</td>
+            <td>{{ r.fecha }}</td>
+            <td>{{ r.hora_inicio }}</td>
+            <td>{{ r.hora_fin }}</td>
+            <td>{{ r.estado }}</td>
+
+            <td>
+                {% if r.estado != 'cancelado' %}
+                    <a class="btn btn-danger btn-sm" href="/cancelar/{{ r.id }}/">Cancelar</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">No tienes reservas.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
